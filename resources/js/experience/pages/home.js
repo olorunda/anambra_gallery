@@ -5,6 +5,7 @@ import { narrator } from '../narrator.js';
 import { lighting } from '../lighting.js';
 import { sound } from '../sound.js';
 import { visitor, setHometown } from '../state.js';
+import { mountReader } from '../reader.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const CAPITAL = 'awka-south';
@@ -70,6 +71,7 @@ export function mountHome(root) {
     const zoneEl = panel.querySelector('[data-lga-zone]');
     const hqEl = panel.querySelector('[data-lga-hq]');
     const bodyEl = panel.querySelector('[data-lga-body]');
+    const reader = mountReader(panel, detailView);
     const statEl = panel.querySelector('[data-lga-stat]');
     const popEl = panel.querySelector('[data-lga-pop]');
     const popNote = panel.querySelector('[data-lga-pop-note]');
@@ -385,7 +387,7 @@ export function mountHome(root) {
         }
 
         bodyEl.innerHTML = formatDescription(lga.description);
-        bodyEl.scrollTop = 0;
+        reader.reset();
         gsap.from(bodyEl.children, { autoAlpha: 0, y: 24, duration: 0.8, ease: 'expo.out', stagger: 0.05, delay: 0.15 });
     }
 
@@ -665,6 +667,7 @@ export function mountHome(root) {
             hometown: () => visitor.hometown,
         },
         destroy() {
+            reader();
             shimmer.kill();
             arcAnim?.kill();
             gsap.killTweensOf(pinRings);

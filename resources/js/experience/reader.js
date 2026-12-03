@@ -50,13 +50,15 @@ export function mountReader(root, swipeArea = null) {
     ro.observe(scroller);
     if (scroller.firstElementChild) ro.observe(scroller.firstElementChild);
 
-    // Peek: once the page has revealed, nudge the text up and back to show it moves.
+    // Peek: once the text is on screen, nudge it up and back to show it moves.
+    let peekTween = null;
     const peek = gsap.delayedCall(2.4, () => {
         sync();
         if (peeked || reducedMotion || !reader.classList.contains('has-more') || scroller.scrollTop > 4) return;
         peeked = true;
+        peekTween?.kill();
         const state = { y: 0 };
-        gsap.timeline()
+        peekTween = gsap.timeline()
             .to(state, { y: 70, duration: 0.7, ease: 'power2.inOut', onUpdate: () => { scroller.scrollTop = state.y; } })
             .to(state, { y: 0, duration: 0.8, ease: 'power2.inOut', delay: 0.25, onUpdate: () => { scroller.scrollTop = state.y; } });
         if (cue) gsap.fromTo(cue, { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 3, ease: 'power1.inOut' });
@@ -86,8 +88,18 @@ export function mountReader(root, swipeArea = null) {
 
     requestAnimationFrame(sync);
 
-    return () => {
+    const destroy = () => {
         peek.kill();
+        peekTween?.kill();
         ro.disconnect();
     };
+    /** New text in the same panel: back to the top, and peek again once it has settled. */
+    destroy.reset = (delay = 1.4) => {
+        peekTween?.kill();
+        scroller.scrollTop = 0;
+        peeked = false;
+        peek.delay(delay).restart(true);
+        requestAnimationFrame(sync);
+    };
+    return destroy;
 }

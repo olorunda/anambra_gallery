@@ -95,7 +95,16 @@
                         <span class="lga-stat__label">People &middot; <span data-lga-pop-note></span></span>
                     </div>
 
-                    <div class="lga-panel__body" data-lga-body></div>
+                    {{-- Long area stories: cue, progress rail and swipe-anywhere scrolling (reader.js) --}}
+                    <div class="reader lga-panel__reader" data-reader>
+                        <div class="lga-panel__body reader__scroll" data-lga-body data-reader-scroll></div>
+                        <div class="reader__rail" data-reader-rail aria-hidden="true"><span></span></div>
+                        <button type="button" class="reader__cue" data-reader-cue aria-label="Scroll to read more">
+                            <span class="reader__hand" aria-hidden="true"><x-exp.icon name="hand" :size="18" /></span>
+                            <span data-reader-cue-label>Swipe to read more</span>
+                            <svg class="reader__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                    </div>
 
                     <div class="lga-panel__foot">
                         <button type="button" class="exp-chipbtn" data-listen-lga>

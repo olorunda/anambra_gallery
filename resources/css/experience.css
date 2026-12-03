@@ -887,7 +887,8 @@
 .lga-stat { display: flex; align-items: baseline; gap: 14px; margin: 14px 0 6px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .lga-stat__value { font: 700 clamp(28px, 2.4vw, 44px) / 1 var(--f-display); color: var(--gold-hi); font-variant-numeric: tabular-nums; }
 .lga-stat__label { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-3); }
-.lga-panel__body { flex: 1; min-height: 0; overflow-y: auto; margin: 14px -8px 0 0; padding-right: 14px; color: var(--cream-2); font-size: clamp(15px, 1vw, 19px); line-height: 1.72; mask-image: linear-gradient(to bottom, #000 85%, transparent); scrollbar-width: thin; scrollbar-color: rgba(245, 158, 11, 0.5) transparent; }
+.lga-panel__reader { flex: 1; margin: 14px -8px 0 0; }
+.lga-panel__body { color: var(--cream-2); font-size: clamp(15px, 1vw, 19px); line-height: 1.72; }
 .lga-panel__body p { margin: 0 0 1em; }
 .lga-panel__body h4 { margin: 1.4em 0 0.4em; font: 700 12px/1 var(--f-body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-hi); display: flex; align-items: center; gap: 12px; }
 .lga-panel__body h4::after { content: ''; flex: 1; height: 1px; background: var(--line); }
