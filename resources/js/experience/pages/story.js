@@ -1,5 +1,6 @@
 import { gsap, Draggable, reducedMotion } from '../gsap.js';
 import { sound } from '../sound.js';
+import { mountReader } from '../reader.js';
 
 const SLIDE_MS = 7000;
 
@@ -72,18 +73,8 @@ export function mountStory(root) {
         stage.addEventListener('pointerleave', dim);
     }
 
-    // The story text scrolls inside the placard; soft fades show there is more.
-    const scroller = root.querySelector('[data-story-scroll]');
-    const syncScroll = () => {
-        if (!scroller) return;
-        const more = scroller.scrollHeight - scroller.clientHeight > 4;
-        scroller.classList.toggle('has-more', more);
-        scroller.classList.toggle('at-top', scroller.scrollTop < 4);
-        scroller.classList.toggle('at-end', scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4);
-    };
-    scroller?.addEventListener('scroll', syncScroll, { passive: true });
-    window.addEventListener('resize', syncScroll);
-    requestAnimationFrame(syncScroll);
+    // Long stories scroll inside the placard: cue, progress rail, peek and panel-wide swipe.
+    const unmountReader = mountReader(root, root.querySelector('[data-placard]'));
 
     const syncAura = (index) => {
         if (!auraImg || !images[index]) return;
@@ -280,7 +271,7 @@ export function mountStory(root) {
             kenBurns?.kill();
             destroyPan();
             document.removeEventListener('keydown', onKey);
-            window.removeEventListener('resize', syncScroll);
+            unmountReader();
             lightbox?.remove();
         },
     };

@@ -1,6 +1,7 @@
 import { gsap, reducedMotion } from '../gsap.js';
 import { transitions } from '../transitions.js';
 import { sound } from '../sound.js';
+import { mountReader } from '../reader.js';
 
 /**
  * Leader portrait (Governor and council members): the arched portrait rises under its
@@ -66,20 +67,8 @@ export function mountLeader(root) {
         seat.addEventListener('pointerleave', () => showName(null));
     });
 
-    /* ---------------- Bio scroll fades ---------------- */
-    const scroller = root.querySelector('[data-leader-scroll]');
-    const syncScroll = () => {
-        if (!scroller) return;
-        scroller.classList.toggle('has-more', scroller.scrollHeight - scroller.clientHeight > 4);
-        scroller.classList.toggle('at-top', scroller.scrollTop < 4);
-        scroller.classList.toggle('at-end', scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4);
-    };
-    if (scroller) {
-        scroller.addEventListener('scroll', syncScroll, { passive: true });
-        window.addEventListener('resize', syncScroll);
-        cleanups.push(() => window.removeEventListener('resize', syncScroll));
-        requestAnimationFrame(syncScroll);
-    }
+    /* ---------------- Long biographies: cue, progress rail, peek, panel-wide swipe ---------------- */
+    cleanups.push(mountReader(root, root.querySelector('.leader__text')));
 
     /* ---------------- Tilt + swipe on the portrait ---------------- */
     const prevUrl = leader.dataset.prevUrl;

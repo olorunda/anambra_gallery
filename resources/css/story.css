@@ -175,28 +175,8 @@
 .story__rule span { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: translateX(-100%); animation: rule-sheen 6s 1.6s ease-in-out infinite; }
 @keyframes rule-sheen { 0%, 70% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-.story__scroll {
-    flex: 0 1 auto;
-    min-height: 60px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(245, 158, 11, 0.5) transparent;
-    padding-right: 8px;
-    --fade-top: 0px;
-    --fade-end: 0px;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
-}
-.story__scroll.has-more:not(.at-end) { --fade-end: 48px; }
-.story__scroll.has-more:not(.at-top) { --fade-top: 28px; }
+.story__reader { flex: 0 1 auto; }
 .story__body { font-size: clamp(15px, min(1.05vw, 2.2vh), 20px); line-height: 1.75; }
-.story__body::first-letter {
-    float: left;
-    margin: 0.06em 0.12em 0 0;
-    font: 700 3.3em/0.85 var(--f-display);
-    color: var(--gold-hi);
-}
 
 .story__actions { margin: clamp(14px, 2.2vh, 24px) 0 clamp(14px, 2.2vh, 24px); }
 .story__listen { gap: 12px; }
@@ -271,7 +251,6 @@
     .story__expand { right: var(--gutter); }
     .story__controls { right: var(--gutter); bottom: 9vh; }
     .story__text { position: relative; inset: auto; width: auto; margin: -8vh var(--gutter) 0; }
-    .story__scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
     .page-story { padding-bottom: clamp(36px, 5vh, 64px); }
 }
 
@@ -283,4 +262,92 @@
 
 @media (prefers-reduced-motion: reduce) {
     .story__rule span, .story__eq i { animation: none; }
+}
+
+/* ==========================================================================
+   READER — long text inside a fixed panel (story placard, leader biography)
+   ========================================================================== */
+.reader {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 80px;
+    padding-right: 18px; /* room for the progress rail */
+}
+.reader__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: none;
+    --fade-top: 0px;
+    --fade-end: 0px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-end)), transparent 100%);
+}
+.reader__scroll::-webkit-scrollbar { display: none; }
+.reader.has-more:not(.at-end) .reader__scroll { --fade-end: 96px; padding-bottom: 64px; }
+.reader.has-more:not(.at-top) .reader__scroll { --fade-top: 28px; }
+
+/* Progress rail: how much has been read */
+.reader__rail {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 2px;
+    width: 4px;
+    border-radius: 4px;
+    background: rgba(254, 251, 236, 0.1);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+.reader.has-more .reader__rail { opacity: 1; }
+.reader__rail span { position: absolute; left: 0; right: 0; top: 0; border-radius: 4px; background: linear-gradient(to bottom, var(--gold-hi), var(--gold)); box-shadow: 0 0 10px var(--gold-glow); }
+
+/* The cue: a gold pill over the fade, with a finger demonstrating the swipe */
+.reader__cue {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 18px 0 8px;
+    margin-left: -9px; /* centre over the text, not the rail */
+    border-radius: 999px;
+    border: 0;
+    background: var(--gold);
+    color: var(--stone);
+    font: 700 14px/1 var(--f-body);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 14px 34px -10px var(--gold-glow), 0 0 0 6px rgba(245, 158, 11, 0.14);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.4s, visibility 0.4s, transform 0.6s var(--ease-expo);
+}
+.reader.has-more:not(.at-end) .reader__cue { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.reader__cue:active { transform: translate(-50%, 0) scale(0.95); }
+.reader__hand { display: grid; place-items: center; width: 32px; aspect-ratio: 1; border-radius: 50%; background: rgba(28, 25, 23, 0.14); animation: reader-swipe 1.8s ease-in-out infinite; }
+.reader__chev { animation: reader-bob 1.4s ease-in-out infinite; }
+@keyframes reader-swipe { 0%, 100% { transform: translateY(5px); } 50% { transform: translateY(-5px); } }
+@keyframes reader-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+    .reader__hand, .reader__chev { animation: none; }
+}
+
+/* Landscape panels: a vertical swipe anywhere on the panel scrolls the text */
+@media (min-aspect-ratio: 1/1) and (min-width: 1025px) {
+    .story__placard, .leader__text { touch-action: pan-x; }
+}
+/* Portrait / small screens: the page scrolls, so the text is shown in full */
+@media (max-aspect-ratio: 1/1), (max-width: 1024px) {
+    .reader__scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; padding-bottom: 0 !important; }
+    .reader__rail, .reader__cue { display: none; }
+    .reader { padding-right: 0; }
 }

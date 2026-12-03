@@ -73,10 +73,18 @@
             <h1 class="story__title {{ mb_strlen($title) > 34 ? 'story__title--long' : '' }}" data-split data-listen-title>{{ $title }}</h1>
             <div class="story__rule" data-reveal aria-hidden="true"><span></span></div>
 
-            <div class="story__scroll" data-story-scroll data-reveal>
-                <div class="story__body exp-prose" data-listen-body>
-                    {{ $slot }}
+            <div class="reader story__reader" data-reader data-reveal>
+                <div class="story__scroll reader__scroll" data-reader-scroll>
+                    <div class="story__body exp-prose" data-listen-body>
+                        {{ $slot }}
+                    </div>
                 </div>
+                <div class="reader__rail" data-reader-rail aria-hidden="true"><span></span></div>
+                <button type="button" class="reader__cue" data-reader-cue aria-label="Scroll to read more">
+                    <span class="reader__hand" aria-hidden="true"><x-exp.icon name="hand" :size="18" /></span>
+                    <span data-reader-cue-label>Swipe to read more</span>
+                    <svg class="reader__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
             </div>
 
             <div class="story__actions" data-reveal>
