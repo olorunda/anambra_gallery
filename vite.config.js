@@ -15,4 +15,8 @@ export default defineConfig({
     server: {
         cors: true,
     },
+    worker: {
+        // The Kokoro TTS worker code-splits, which needs ES-module workers.
+        format: 'es',
+    },
 });

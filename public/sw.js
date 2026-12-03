@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anambra-gallery-v3';
+const CACHE_NAME = 'anambra-gallery-v7';
 const OFFLINE_PAGE = '/offline.html';
 const FALLBACK_IMAGE = '/images/fallback.png';
 
@@ -39,7 +39,8 @@ self.addEventListener('activate', event => {
       .then(cacheNames => {
         return Promise.all(
           cacheNames.map(cacheName => {
-            if (cacheName !== CACHE_NAME) {
+            // Keep the downloaded Kokoro voice model (Transformers.js cache) across releases.
+            if (cacheName !== CACHE_NAME && !cacheName.startsWith('transformers') && !cacheName.startsWith('narrator-audio')) {
               console.log('[SW] Deleting old cache:', cacheName);
               return caches.delete(cacheName);
             }
@@ -65,6 +66,22 @@ self.addEventListener('fetch', event => {
 
   // Skip Chrome extensions and other non-http(s) requests
   if (!request.url.startsWith('http')) {
+    return;
+  }
+
+  // The Kokoro voice model and its runtime are cached by Transformers.js itself.
+  if (/(^|\.)(huggingface\.co|hf\.co|jsdelivr\.net)$/.test(url.hostname)) {
+    return;
+  }
+
+  // Never intercept Vite dev server / HMR / raw source module requests
+  if (
+    url.port === '5173' ||
+    url.pathname.startsWith('/@vite') ||
+    url.pathname.startsWith('/@fs') ||
+    url.pathname.startsWith('/resources/') ||
+    url.pathname.startsWith('/node_modules/')
+  ) {
     return;
   }
 
@@ -151,10 +168,24 @@ async function handleNavigationRequest(request) {
   }
 }
 
-// Handle static assets with cache-first strategy
+// Handle static assets: network-first on local dev hosts, cache-first in production
 async function handleStaticAsset(request) {
-    if(request.url.includes('bootstrap-icons')){
+    if (request.url.includes('bootstrap-icons')) {
         return fetch(request);
+    }
+    const url = new URL(request.url);
+    const isLocalDev = url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname.endsWith('.test');
+    if (isLocalDev && (url.pathname.endsWith('.css') || url.pathname.endsWith('.js'))) {
+        try {
+            const networkResponse = await fetch(request);
+            if (networkResponse.ok) {
+                const cache = await caches.open(CACHE_NAME);
+                cache.put(request, networkResponse.clone());
+                return networkResponse;
+            }
+        } catch {
+            // fall back to cache when offline
+        }
     }
   try {
     const cachedResponse = await caches.match(request);

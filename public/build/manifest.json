@@ -1,16 +1,29 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-EXJfpkJQ.css",
+    "file": "assets/app-CbQDnY5l.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "names": [
       "app.css"
     ]
   },
+  "resources/images/uli-pattern.svg": {
+    "file": "assets/uli-pattern-SNNk164X.svg",
+    "src": "resources/images/uli-pattern.svg"
+  },
   "resources/js/app.js": {
-    "file": "assets/app-l0sNRNKZ.js",
+    "file": "assets/app-h7hBw1sR.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/experience/index.js"
+    ]
+  },
+  "resources/js/experience/index.js": {
+    "file": "assets/index-DFANWL5H.js",
+    "name": "index",
+    "src": "resources/js/experience/index.js",
+    "isDynamicEntry": true
   }
 }

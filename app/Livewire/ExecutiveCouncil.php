@@ -2,16 +2,23 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\BuildsCouncilRoll;
 use App\Models\ExecutiveCouncilMember;
-use Livewire\Component;
 use Livewire\Attributes\Layout;
+use Livewire\Component;
 
 class ExecutiveCouncil extends Component
 {
-    #[Layout('components.layouts.public', ['header_title' => 'Executive Council', 'header_subtitle' => 'Meet the distinguished leaders and visionaries guiding Anambra State towards a prosperous future.'])]
+    use BuildsCouncilRoll;
+
+    #[Layout('components.layouts.experience', ['title' => 'Executive Council'])]
     public function render()
     {
-        $governor = ExecutiveCouncilMember::active()->where('position','Governor')->first();
-        return view('livewire.executive-council', compact('governor'));
+        $governor = ExecutiveCouncilMember::active()->where('position', 'Governor')->first();
+
+        return view('livewire.executive-council', [
+            'governor' => $governor,
+            'council' => $this->councilRoll($governor),
+        ]);
     }
 }

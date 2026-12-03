@@ -1,0 +1,389 @@
+/* ==========================================================================
+   Council chamber: members seated on hemicycle benches facing the lectern
+   ========================================================================== */
+@property --pulse {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+.exp-chipbtn--gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--stone);
+    text-decoration: none;
+    box-shadow: 0 12px 30px -12px var(--gold-glow);
+}
+
+.page-chamber {
+    height: var(--avail-h);
+    min-height: 560px;
+    box-sizing: border-box;
+    padding-bottom: clamp(14px, 2vh, 26px);
+    overflow: hidden;
+}
+
+.chamber {
+    position: relative;
+    height: 100%;
+}
+
+.chamber__head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    max-width: min(30vw, 440px);
+    pointer-events: none;
+}
+
+.chamber__title {
+    margin: 10px 0 0;
+    font: 700 clamp(26px, 2.4vw, 46px) / 1.08 var(--f-display);
+    letter-spacing: -0.01em;
+    color: var(--cream);
+}
+
+.chamber__stage {
+    position: absolute;
+    inset: 0;
+    --seat: 120px;
+}
+
+.chamber__floor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.chamber-floor__bench {
+    fill: none;
+    stroke: rgba(254, 251, 236, 0.035);
+    stroke-linecap: butt;
+}
+
+.chamber-floor__rail {
+    fill: none;
+    stroke: rgba(245, 158, 11, 0.32);
+    stroke-width: 1.5;
+}
+
+.chamber-floor__hollow {
+    fill: none;
+    stroke: rgba(245, 158, 11, 0.4);
+    stroke-width: 1.2;
+    stroke-dasharray: 2 9;
+    stroke-linecap: round;
+}
+
+.chamber-floor__rim {
+    fill: none;
+    stroke: rgba(245, 158, 11, 0.55);
+    stroke-width: 2;
+}
+
+.chamber-floor__ticks line {
+    stroke: rgba(245, 158, 11, 0.45);
+    stroke-width: 1.2;
+}
+
+.chamber-floor__link {
+    fill: none;
+    stroke: var(--gold-hi);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0;
+}
+
+.chamber-floor__link--glow {
+    stroke: var(--gold);
+    stroke-width: 7;
+    stroke-opacity: 0.55;
+}
+
+.chamber__seats {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* A seat: round portrait on a bench with name & portfolio below */
+.seat {
+    position: absolute;
+    width: var(--seat);
+    height: var(--seat);
+    translate: -50% -50%;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    color: var(--cream);
+    text-decoration: none;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 1;
+}
+
+.seat__chair {
+    position: absolute;
+    inset: -9% -9% -22%;
+    border-radius: 46% 46% 30% 30%;
+    background: linear-gradient(180deg, rgba(254, 251, 236, 0.08), rgba(254, 251, 236, 0.015));
+    border: 1px solid rgba(254, 251, 236, 0.08);
+    transition: border-color 0.5s, background 0.5s;
+}
+
+.seat__ring {
+    --pulse: 0;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from 210deg, var(--gold-deep), var(--gold-pale), var(--gold), var(--gold-deep));
+    box-shadow:
+        0 18px 40px -18px rgba(0, 0, 0, 0.9),
+        0 0 calc(var(--pulse) * 46px) calc(var(--pulse) * 8px) rgba(245, 158, 11, calc(var(--pulse) * 0.6));
+    transition: transform 0.7s var(--ease-expo), filter 0.5s;
+}
+
+.seat__ring img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    background: var(--ink-700);
+    border: 3px solid var(--ink-900);
+    box-sizing: border-box;
+    filter: grayscale(0.25) brightness(0.92);
+    transition: filter 0.5s;
+}
+
+.seat__label {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    width: var(--label-w, 170px);
+    translate: calc(-50% + var(--label-shift, 0px)) 0;
+    display: none;
+    text-align: center;
+    line-height: 1.2;
+    transition: opacity 0.5s;
+}
+
+.has-labels .seat__label {
+    display: block;
+}
+
+.seat__label b {
+    display: block;
+    font: 700 clamp(13px, 0.86vw, 17px) / 1.2 var(--f-display);
+    text-wrap: balance;
+}
+
+.seat__label small {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 4px;
+    color: var(--cream-3);
+    font-size: clamp(11px, 0.7vw, 13px);
+    letter-spacing: 0.02em;
+}
+
+.has-active .seat:not(.is-active) .seat__ring {
+    filter: saturate(0.6) brightness(0.72);
+}
+
+.has-active .seat:not(.is-active) .seat__label {
+    opacity: 0.45;
+}
+
+.seat.is-active {
+    z-index: 2;
+}
+
+.seat.is-active .seat__ring {
+    transform: translateY(-8px) scale(1.12);
+    --pulse: 1;
+}
+
+.seat.is-active .seat__ring img {
+    filter: none;
+}
+
+.seat.is-active .seat__chair {
+    border-color: rgba(245, 158, 11, 0.6);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.04));
+}
+
+.seat.is-active .seat__label b {
+    color: var(--gold-pale);
+}
+
+@media (hover: hover) {
+    .seat:hover .seat__ring img {
+        filter: none;
+    }
+}
+
+/* The lectern */
+.lectern {
+    position: absolute;
+    translate: -50% 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lectern__glow {
+    position: absolute;
+    left: 50%;
+    bottom: -10%;
+    width: 130%;
+    aspect-ratio: 2 / 1;
+    translate: -50% 0;
+    border-radius: 50% 50% 0 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(245, 158, 11, 0.28), transparent 65%);
+    pointer-events: none;
+    filter: blur(10px);
+}
+
+.lectern__card {
+    position: relative;
+    width: 100%;
+    max-height: var(--lectern-max-h, none);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: clamp(16px, 1.4vw, 26px);
+    padding: clamp(16px, 1.4vw, 24px);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, rgba(42, 40, 36, 0.86), rgba(21, 20, 18, 0.86));
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(254, 251, 236, 0.08);
+}
+
+.lectern__portrait {
+    width: clamp(96px, 8.4vw, 160px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from 200deg, var(--gold-deep), var(--gold-pale), var(--gold), var(--gold-deep));
+    box-shadow: 0 0 40px -6px var(--gold-glow);
+}
+
+.lectern__portrait img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    border: 3px solid var(--ink-900);
+    box-sizing: border-box;
+}
+
+.lectern__text {
+    min-width: 0;
+}
+
+.lectern__eyebrow {
+    margin: 0;
+    color: var(--gold);
+    font: 700 11px/1.3 var(--f-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.lectern__name {
+    margin: 8px 0 0;
+    font: 700 clamp(20px, 1.6vw, 32px) / 1.12 var(--f-display);
+    color: var(--cream);
+    text-wrap: balance;
+}
+
+.lectern__role {
+    margin: 6px 0 0;
+    color: var(--gold-pale);
+    font-size: clamp(13px, 0.9vw, 16px);
+}
+
+.lectern__bio {
+    margin: 10px 0 0;
+    color: var(--cream-2);
+    font-size: clamp(13px, 0.82vw, 15px);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.lectern__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.lectern__actions .exp-chipbtn {
+    height: 44px;
+}
+
+.lectern__desk {
+    position: relative;
+    width: 46%;
+    height: clamp(26px, 2.6vw, 40px);
+    margin-top: -1px;
+    display: grid;
+    place-items: center;
+    border-radius: 0 0 18px 18px;
+    background: linear-gradient(180deg, var(--gold-deep), #7c3a07);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+.lectern__desk img {
+    height: clamp(18px, 1.9vw, 30px);
+    width: auto;
+    opacity: 0.9;
+}
+
+/* Portrait totems: the lectern stands below the benches */
+.chamber__stage.is-stacked .lectern__card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+}
+
+.chamber__stage.is-stacked .lectern__actions {
+    justify-content: center;
+}
+
+.chamber__stage.is-stacked .lectern__bio {
+    -webkit-line-clamp: 5;
+}
+
+@media (max-aspect-ratio: 1/1) {
+    .chamber__head {
+        position: relative;
+        max-width: none;
+        margin-bottom: 12px;
+    }
+
+    .chamber__stage {
+        top: auto;
+        height: calc(100% - 110px);
+    }
+}
+
