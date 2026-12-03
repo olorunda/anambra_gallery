@@ -870,7 +870,7 @@
 .lga-chip.is-hidden-chip { display: none; }
 
 .lga-panel__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.lga-panel__name { margin: 0; font: 700 clamp(28px, 2.5vw, 48px) / 1.08 var(--f-display); letter-spacing: -0.02em; }
+.lga-panel__name { margin: 0; font: 700 clamp(24px, min(2vw, 4.2vh), 38px) / 1.1 var(--f-display); letter-spacing: -0.02em; }
 .lga-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .lga-fact {
     display: inline-flex;
@@ -888,12 +888,14 @@
 .lga-stat__value { font: 700 clamp(28px, 2.4vw, 44px) / 1 var(--f-display); color: var(--gold-hi); font-variant-numeric: tabular-nums; }
 .lga-stat__label { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-3); }
 .lga-panel__reader { flex: 1; margin: 14px -8px 0 0; }
-.lga-panel__body { color: var(--cream-2); font-size: clamp(15px, 1vw, 19px); line-height: 1.72; }
+.lga-panel__body { color: var(--cream-2); font-size: clamp(14px, min(0.9vw, 1.95vh), 17px); line-height: 1.62; }
 .lga-panel__body p { margin: 0 0 1em; }
 .lga-panel__body h4 { margin: 1.4em 0 0.4em; font: 700 12px/1 var(--f-body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-hi); display: flex; align-items: center; gap: 12px; }
 .lga-panel__body h4::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-.lga-panel__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); margin-top: 8px; }
+.lga-panel__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); margin-top: 6px; }
 .lga-panel__nav { display: flex; gap: 10px; }
+.lga-panel__foot .exp-chipbtn { height: 42px; padding: 0 18px 0 14px; font-size: 14px; }
+.lga-panel__foot .exp-roundbtn { width: 50px; height: 50px; }
 
 /* ==========================================================================
    ABOUT — spatial vista portals

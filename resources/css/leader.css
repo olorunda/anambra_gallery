@@ -147,18 +147,22 @@
 
 /* ---------------- Text ---------------- */
 .leader__text { display: flex; flex-direction: column; min-height: 0; padding: clamp(6px, 1.4vh, 18px) 0 0; }
-.leader__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(14px, 2.6vh, 30px); }
+.leader__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(10px, 1.8vh, 20px); }
 .leader__top .exp-back { margin: 0; padding: 8px 16px 8px 10px; font-size: 12px; }
 .leader__index { color: var(--cream-3); font: 600 12px/1 var(--f-body); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
 .leader__index b { color: var(--gold-hi); font: 700 italic 18px/1 var(--f-display); letter-spacing: 0; }
-.leader__eyebrow { margin-bottom: 10px; }
-.leader__name { margin: 0; font: 700 clamp(30px, min(3.2vw, 6.4vh), 64px) / 1.06 var(--f-display); letter-spacing: -0.02em; text-wrap: balance; }
-.leader__name--long { font-size: clamp(26px, min(2.5vw, 5vh), 48px); line-height: 1.12; }
+.leader__eyebrow { margin-bottom: 8px; }
+.leader__name { margin: 0; font: 700 clamp(24px, min(2.3vw, 4.6vh), 44px) / 1.1 var(--f-display); letter-spacing: -0.02em; text-wrap: balance; }
+.leader__name--long { font-size: clamp(22px, min(1.9vw, 3.8vh), 36px); line-height: 1.14; }
 
 .leader__reader { flex: 0 1 auto; max-width: 800px; }
-.leader__bio { font-size: clamp(15px, min(1.08vw, 2.3vh), 20px); line-height: 1.75; }
+.leader__bio { font-size: clamp(14px, min(0.9vw, 1.95vh), 17px); line-height: 1.62; }
+.leader .story__rule { margin: clamp(10px, 1.8vh, 20px) 0; }
 
-.leader__actions { margin: clamp(16px, 2.6vh, 28px) 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.leader__actions { margin: clamp(10px, 1.6vh, 16px) 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* Compact actions: the biography gets the room */
+.leader__actions .exp-cta { height: 42px; padding: 0 18px 0 20px; gap: 10px; font-size: 14px; letter-spacing: 0.02em; }
+.leader__actions .exp-cta svg { width: 18px; height: 18px; }
 
 /* ---------------- Council roll ---------------- */
 .roll {
