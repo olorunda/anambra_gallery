@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anambra-gallery-v7';
+const CACHE_NAME = 'anambra-gallery-v8';
 const OFFLINE_PAGE = '/offline.html';
 const FALLBACK_IMAGE = '/images/fallback.png';
 
@@ -71,6 +71,19 @@ self.addEventListener('fetch', event => {
 
   // The Kokoro voice model and its runtime are cached by Transformers.js itself.
   if (/(^|\.)(huggingface\.co|hf\.co|jsdelivr\.net)$/.test(url.hostname)) {
+    return;
+  }
+
+  // Leave plain cross-site scripts and styles to the browser: they come back as opaque
+  // responses (status 0), which the handlers below would replace with a 503. That broke
+  // the admin's TinyMCE editor (cdn.tiny.cloud). CORS requests such as web fonts still
+  // get cached for offline use.
+  if (url.origin !== self.location.origin && request.mode === 'no-cors') {
+    return;
+  }
+
+  // The admin always talks to the network: no cached pages, scripts or offline fallbacks.
+  if (url.pathname.startsWith('/admin') || isFromAdminPage(request)) {
     return;
   }
 
@@ -295,6 +308,15 @@ function isApiRequest(request) {
   return url.pathname.startsWith('/api/') ||
          url.pathname.startsWith('/livewire/') ||
          request.headers.get('X-Requested-With') === 'XMLHttpRequest';
+}
+
+// Check if a sub-resource was requested by an admin page
+function isFromAdminPage(request) {
+  try {
+    return !!request.referrer && new URL(request.referrer).pathname.startsWith('/admin');
+  } catch {
+    return false;
+  }
 }
 
 // Check if request is for admin routes
